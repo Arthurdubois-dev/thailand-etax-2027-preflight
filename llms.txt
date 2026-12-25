@@ -1,0 +1,13 @@
+﻿# thailand-etax-2027-preflight
+> XXE-safe zero-dependency MIT-licensed Thailand Revenue Department / ETDA 2.0 e-Tax Invoice & e-Receipt XML pre-flight validator, 7% VAT & Withholding Tax (WHT) parity calculator, and Odoo l10n_th_edi_inet / ERPNext readiness CLI.
+
+## Core Capabilities
+- Validates 13-digit Thai Tax IDs (Mod-11 checksum), 5-digit branch codes (00000 Head Office), ETDA 2.0 document type codes (388, T01, T02, T03, 80, 81), THB currency, and 7% VAT / WHT parity while blocking <!DOCTYPE> and <!ENTITY> XXE payloads.
+- Models Revenue Code late-filing surcharges (1.5% per month plus THB 2,000 administrative fine) 100% locally in the browser.
+
+## Links
+- Live Client-Side Simulator: https://arthurdubois-dev.github.io/thailand-etax-2027-preflight/
+- Source Repository (MIT): https://github.com/Arthurdubois-dev/thailand-etax-2027-preflight
+- Commercial Pro Pack ( ZIP Bundle): https://gumroad.com/l/tjnmfu
+- Maintainer Support: arthurdubois.work@gmail.com
+

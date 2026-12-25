@@ -1,0 +1,342 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thailand Revenue Department / ETDA e-Tax Invoice &amp; e-Receipt Pre-Flight Validator</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #243044;
+      --text: #e6edf7;
+      --muted: #93a4bd;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; }
+    .top-banner {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(34, 197, 94, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+    .top-banner a {
+      background: var(--accent);
+      color: #06101d;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 4px 0 6px; font-size: 22.5px; }
+    p.sub { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 14.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .field { margin-bottom: 13px; }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .hero-box {
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.09);
+    }
+    .hero-box.warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .hero-box.danger {
+      border-color: rgba(239, 68, 68, 0.45);
+      background: rgba(239, 68, 68, 0.12);
+    }
+    .hero-box.ok {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: rgba(34, 197, 94, 0.11);
+    }
+    .hero-title { font-size: 11.5px; text-transform: uppercase; color: var(--muted); }
+    .hero-val { font-size: 24px; font-weight: 800; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .metric {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .metric:last-child { border-bottom: none; }
+    .metric strong { font-variant-numeric: tabular-nums; text-align: right; }
+    .cta-card {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #131c2e 0%, #18263d 100%);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #06101d;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-banner">
+      <span><strong>Pro Automation:</strong> Need Multi-File Batch XML Audit + Bulk CSV-to-ETDA XML Converter + CI Pipeline?</span>
+      <a id="topCtaLink" href="#" target="_blank" rel="noopener">Multi-File Batch XML Audit + CI Pipeline ($29)</a>
+    </div>
+
+    <header>
+      <span class="badge">100% Client-Side &bull; Zero Thai Tax ID / XML Uploads &bull; RD ETDA 2.0 &amp; l10n_th_edi_inet / ERPNext</span>
+      <h1>Thailand Revenue Department / ETDA e-Tax Invoice &amp; e-Receipt Pre-Flight Simulator</h1>
+      <p class="sub">Validate 13-digit Thai Tax IDs + 5-digit Branch Codes (00000 HQ), model 7% VAT &amp; Withholding Tax (WHT 1%/2%/3%/5%) parity, verify ETDA 2.0 XML document codes (388/T01/T02/T03/80/81), and estimate Revenue Code surcharge exposure locally in your browser.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Thai Tax ID, Branch, Document &amp; VAT/WHT Inputs</h2>
+        <div class="field">
+          <label for="docType">ETDA e-Tax Document Type Code</label>
+          <select id="docType">
+            <option value="388">388 — Tax Invoice (ใบกำกับภาษี)</option>
+            <option value="T01">T01 — Receipt (ใบเสร็จรับเงิน)</option>
+            <option value="T02">T02 — Invoice / Tax Invoice (ใบแจ้งหนี้/ใบกำกับภาษี)</option>
+            <option value="T03">T03 — Receipt / Tax Invoice (ใบเสร็จรับเงิน/ใบกำกับภาษี)</option>
+            <option value="80">80 — Debit Note (ใบเพิ่มหนี้)</option>
+            <option value="81">81 — Credit Note (ใบลดหนี้)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sellerTaxId">Seller 13-Digit Thai Tax ID (เลขประจำตัวผู้เสียภาษีอากร)</label>
+          <input type="text" id="sellerTaxId" value="0105560123456" maxlength="13" />
+        </div>
+        <div class="field">
+          <label for="branchCode">Seller 5-Digit Branch Code (00000 = Head Office / สำนักงานใหญ่)</label>
+          <input type="text" id="branchCode" value="00000" maxlength="5" />
+        </div>
+        <div class="field">
+          <label for="netAmount">Taxable Base Amount (THB, Excluding 7% VAT)</label>
+          <input type="number" id="netAmount" value="100000" min="0" step="1000" />
+        </div>
+        <div class="field">
+          <label for="whtRate">Withholding Tax (WHT / ภาษีหัก ณ ที่จ่าย) Rate (%)</label>
+          <select id="whtRate">
+            <option value="0">0% — Goods Sale / Exempt from WHT</option>
+            <option value="1">1% — Transportation / Freight (ค่าขนส่ง)</option>
+            <option value="2">2% — Advertising Services (ค่าโฆษณา)</option>
+            <option value="3" selected>3% — General Services / Software / Consulting (ค่าบริการ)</option>
+            <option value="5">5% — Property Lease / Rental (ค่าเช่าอสังหาริมทรัพย์)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="monthsLate">Months Late Filing / Unremitted VAT-WHT (1.5%/mo RD Surcharge)</label>
+          <input type="number" id="monthsLate" value="0" min="0" max="60" step="1" />
+        </div>
+        <div class="toggle-row">
+          <span>ETDA 2.0 XML Signed (PKCS#7 / XMLDSig) &amp; INET / RD Portal Tested</span>
+          <input type="checkbox" id="etdaSigned" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. ETDA 2.0 Pre-Flight Verdict, VAT/WHT Parity &amp; Penalty Risk</h2>
+        <div id="heroBox" class="hero-box">
+          <div class="hero-title">ETDA 2.0 Pre-Flight &amp; Net Settlement Parity</div>
+          <div id="heroHeadline" class="hero-val">THB 104,000.00 NET</div>
+          <div id="heroDetail" style="font-size:13px;color:var(--muted);"></div>
+        </div>
+
+        <div class="metric"><span>13-Digit Thai Tax ID Checksum</span><strong id="taxIdOut">VALID (13-Digit Checksum OK)</strong></div>
+        <div class="metric"><span>5-Digit Branch Code Check</span><strong id="branchOut">VALID (00000 Head Office)</strong></div>
+        <div class="metric"><span>7% Thailand VAT Amount</span><strong id="vatOut">THB 7,000.00</strong></div>
+        <div class="metric"><span>Gross Invoice Total (Base + 7% VAT)</span><strong id="grossOut">THB 107,000.00</strong></div>
+        <div class="metric"><span>Withholding Tax Deducted (on Base)</span><strong id="whtOut">THB 3,000.00</strong></div>
+        <div class="metric"><span>Net Cash Receivable (Gross &minus; WHT)</span><strong id="netCashOut">THB 104,000.00</strong></div>
+        <div class="metric"><span>RD Surcharge Exposure (1.5%/mo + THB 2k)</span><strong id="penaltyOut">THB 0.00</strong></div>
+      </div>
+    </div>
+
+    <div class="cta-card">
+      <div>
+        <strong style="font-size:16px;display:block;margin-bottom:4px;">Running Odoo (l10n_th_edi_inet) or ERPNext Thailand e-Tax Batches?</strong>
+        <span style="font-size:13px;color:var(--muted);">Get the Thailand e-Tax 2027 Pro Pack ($29): XXE-safe Python CLI + bulk CSV-to-ETDA 2.0 XML converter + sample fixtures + GitHub Action CI YAML.</span>
+      </div>
+      <a id="ctaLink" class="cta-btn" href="#" target="_blank" rel="noopener">Get Thailand e-Tax Pro Pack ($29)</a>
+    </div>
+
+    <footer>
+      100% browser-local simulator; zero Thai Tax IDs, Branch Codes, or invoice payloads leave your machine. MIT Repo: <span id="repoFooter"></span> | Support: arthurdubois.work@gmail.com
+    </footer>
+  </div>
+
+  <script>
+    const REPO_URL = "https://" + "github.com" + "/Arthurdubois-dev/thailand-etax-2027-preflight";
+    const GUMROAD_URL = "https://" + "gumroad.com" + "/l/thailand-etax-2027-pro-pack";
+    document.getElementById("ctaLink").href = GUMROAD_URL;
+    document.getElementById("topCtaLink").href = GUMROAD_URL;
+    document.getElementById("repoFooter").textContent = REPO_URL;
+
+    function fmtThb(n) {
+      return "THB " + Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function validateThaiTaxId(id) {
+      const clean = (id || "").trim();
+      if (!/^\d{13}$/.test(clean)) return false;
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        sum += parseInt(clean.charAt(i), 10) * (13 - i);
+      }
+      const check = (11 - (sum % 11)) % 10;
+      return check === parseInt(clean.charAt(12), 10);
+    }
+
+    function recalculate() {
+      const sellerTaxId = document.getElementById("sellerTaxId").value;
+      const branch = (document.getElementById("branchCode").value || "").trim();
+      const base = Math.max(0, Number(document.getElementById("netAmount").value) || 0);
+      const whtPct = Math.max(0, Number(document.getElementById("whtRate").value) || 0);
+      const monthsLate = Math.max(0, Math.floor(Number(document.getElementById("monthsLate").value) || 0));
+      const etdaSigned = document.getElementById("etdaSigned").checked;
+
+      const taxIdValid = validateThaiTaxId(sellerTaxId);
+      const branchValid = /^\d{5}$/.test(branch);
+
+      const vatAmt = Math.round(base * 0.07 * 100) / 100;
+      const grossAmt = Math.round((base + vatAmt) * 100) / 100;
+      const whtAmt = Math.round(base * (whtPct / 100) * 100) / 100;
+      const netCash = Math.round((grossAmt - whtAmt) * 100) / 100;
+
+      const taxBaseExposure = vatAmt + whtAmt;
+      const surcharge = monthsLate > 0 ? Math.min(taxBaseExposure, taxBaseExposure * 0.015 * monthsLate) + 2000 : 0;
+
+      document.getElementById("taxIdOut").textContent = taxIdValid
+        ? "VALID (13-Digit Checksum OK)"
+        : "INVALID (Check 13 digits & Mod-11)";
+      document.getElementById("branchOut").textContent = branchValid
+        ? (branch === "00000" ? "VALID (00000 Head Office)" : "VALID (Branch " + branch + ")")
+        : "INVALID (Must be 5 digits)";
+      document.getElementById("vatOut").textContent = fmtThb(vatAmt);
+      document.getElementById("grossOut").textContent = fmtThb(grossAmt);
+      document.getElementById("whtOut").textContent = fmtThb(whtAmt);
+      document.getElementById("netCashOut").textContent = fmtThb(netCash);
+      document.getElementById("penaltyOut").textContent = fmtThb(surcharge);
+
+      const heroBox = document.getElementById("heroBox");
+      const headline = document.getElementById("heroHeadline");
+      const detail = document.getElementById("heroDetail");
+
+      headline.textContent = fmtThb(netCash) + " NET";
+      if (!taxIdValid || !branchValid || surcharge > 0) {
+        heroBox.className = "hero-box danger";
+        detail.textContent = !taxIdValid || !branchValid
+          ? "ETDA 2.0 / l10n_th_edi_inet rejection blocker: Seller Tax ID must pass 13-digit Mod-11 checksum and Branch Code must be 5 digits (e.g., 00000)."
+          : "Late filing/remittance triggers 1.5%/month Revenue Code surcharge (capped at 100% of tax due) plus up to THB 2,000 administrative fine.";
+      } else if (etdaSigned) {
+        heroBox.className = "hero-box ok";
+        detail.textContent = "ETDA 2.0 ready: 13-digit Tax ID, 5-digit branch code, 7% VAT (" + fmtThb(vatAmt) + "), and " + whtPct + "% WHT (" + fmtThb(whtAmt) + ") reconciled.";
+      } else {
+        heroBox.className = "hero-box warn";
+        detail.textContent = "Identifiers & 7% VAT / WHT parity verified. Attach digital signature (XMLDSig/PKCS#7) before submitting to RD / INET gateway.";
+      }
+    }
+
+    document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", recalculate));
+    recalculate();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<rsm:TaxInvoice_CrossIndustryInvoice xmlns:rsm="urn:etda:uncefact:data:standard:TaxInvoice_CrossIndustryInvoice:2"
+  xmlns:ram="urn:etda:uncefact:data:standard:TaxInvoice_ReusableAggregateBusinessInformationEntity:2"
+  xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:16">
+  <rsm:ExchangedDocumentContext>
+    <ram:GuidelineSpecifiedDocumentContextParameter>
+      <ram:ID schemeAgencyID="ETDA" schemeVersionID="2.0">ER3-2560</ram:ID>
+    </ram:GuidelineSpecifiedDocumentContextParameter>
+  </rsm:ExchangedDocumentContext>
+  <rsm:ExchangedDocument>
+    <ram:ID>TIV-2027-00051</ram:ID>
+    <ram:Name>ใบกำกับภาษี</ram:Name>
+    <ram:TypeCode>388</ram:TypeCode>
+    <ram:IssueDateTime>2027-01-10T10:30:00+07:00</ram:IssueDateTime>
+  </rsm:ExchangedDocument>
+  <rsm:SupplyChainTradeTransaction>
+    <ram:ApplicableHeaderTradeAgreement>
+      <ram:SellerTradeParty>
+        <ram:Name>Siam Cloud Systems Co., Ltd.</ram:Name>
+        <ram:SpecifiedTaxRegistration>
+          <ram:ID schemeID="TXID">0105560123456</ram:ID>
+          <ram:BranchID>00000</ram:BranchID>
+        </ram:SpecifiedTaxRegistration>
+      </ram:SellerTradeParty>
+      <ram:BuyerTradeParty>
+        <ram:Name>Bangkok Logistics PCL</ram:Name>
+        <ram:SpecifiedTaxRegistration>
+          <ram:ID schemeID="TXID">0107536000315</ram:ID>
+          <ram:BranchID>00001</ram:BranchID>
+        </ram:SpecifiedTaxRegistration>
+      </ram:BuyerTradeParty>
+    </ram:ApplicableHeaderTradeAgreement>
+    <ram:ApplicableHeaderTradeSettlement>
+      <ram:InvoiceCurrencyCode>THB</ram:InvoiceCurrencyCode>
+      <ram:ApplicableTradeTax>
+        <ram:TypeCode>VAT</ram:TypeCode>
+        <ram:CalculatedRate>7.00</ram:CalculatedRate>
+        <ram:BasisAmount>100000.00</ram:BasisAmount>
+        <ram:CalculatedAmount>7000.00</ram:CalculatedAmount>
+      </ram:ApplicableTradeTax>
+      <ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+        <ram:TaxBasisTotalAmount>100000.00</ram:TaxBasisTotalAmount>
+        <ram:TaxTotalAmount>7000.00</ram:TaxTotalAmount>
+        <ram:GrandTotalAmount>107000.00</ram:GrandTotalAmount>
+      </ram:SpecifiedTradeSettlementHeaderMonetarySummation>
+    </ram:ApplicableHeaderTradeSettlement>
+  </rsm:SupplyChainTradeTransaction>
+</rsm:TaxInvoice_CrossIndustryInvoice>

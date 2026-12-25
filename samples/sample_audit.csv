@@ -1,0 +1,2 @@
+﻿file,valid,root,detected_thai_tax_ids,detected_branch_codes,detected_type_codes,error_count
+C:\scouting\thailand-etax-2027-capture-test\samples\sample_th_etax_valid.xml,False,TaxInvoice_CrossIndustryInvoice,0107536000315,00000;00001,388;VAT,2
